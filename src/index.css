@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--rot, 0deg));
+  }
+}
+
+
+@keyframes subtleDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-12px, -7px, 0px) scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-subtle-drift {
+  animation: subtleDrift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(6deg);
+  }
+}
+
+@keyframes phoneBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-float-slow-alt {
+  animation: floatSlowAlt 4.2s ease-in-out infinite;
+}
+
+.animate-phone-bob {
+  animation: phoneBob 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+/* Seamless Infinite X-Axis Scroll */
+@keyframes marquee-x {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-beauty-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 28s linear infinite;
+}
+
+
+.marquee-wrapper:hover .animate-beauty-marquee {
+  animation-play-state: paused;
+}
+
+.beauty-spotlight-card {
+  background: radial-gradient(
+    circle at 50% 42%,
+    #faeeee 0%,
+    #fafdff 58%,
+    #fbfbff 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12),
+              0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease,
+              border-color 0.45s ease;
+}
+
+.beauty-spotlight-card:hover {
+  transform: perspective(900px) translateZ(28px) scale(1.08) rotateX(4deg);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25),
+              0 22px 38px -10px rgba(0, 0, 0, 0.65);
+  z-index: 20;
+}
+
+
+.beauty-spotlight-card img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.beauty-spotlight-card:hover img {
+  transform: translateZ(35px) scale(0.98);
+  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.65));
+}
+
+.group:hover .beauty-spotlight-card {
+  transform: perspective(900px) translateZ(10px) scale(1.025) rotateX(2deg);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.2),
+              0 14px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.beauty-spotlight-card img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.group:hover .beauty-spotlight-card img {
+  transform: translateZ(12px) scale(0.98);
+  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.55));
+}
+
+.beauty-spotlight-card {
+  /* Glass effect */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.25)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  /* Glass border */
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  /* 3D depth */
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.08),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 5px rgba(255, 255, 255, 0.2);
+
+  transform-style: preserve-3d;
+
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease,
+    background 0.5s ease;
+
+  overflow: hidden;
+}
+
+/* Glass shine */
+.beauty-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Hover 3D effect */
+.group:hover .beauty-spotlight-card {
+  transform: perspective(900px)
+    rotateX(5deg)
+    rotateY(-5deg)
+    translateY(-10px)
+    scale(1.04);
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 0 25px rgba(255, 255, 255, 0.6),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.4)
+  );
+}
+
+/* Smooth image movement */
+.beauty-spotlight-card img {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(25px);
+}
+
+/* Mobile performance */
+@media (prefers-reduced-motion: reduce) {
+  .beauty-spotlight-card,
+  .beauty-spotlight-card img {
+    transition: none;
+  }
+}

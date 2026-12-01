@@ -1,0 +1,140 @@
+/* ===== Glassmorphism 3D Spotlight Card ===== */
+.beauty-spotlight-card {
+  position: relative;
+  isolation: isolate;
+
+  /* Glass base */
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.15) 40%,
+      rgba(255, 255, 255, 0.05) 100%
+    ),
+    rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+
+  /* Frosted edge + 3D depth */
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 1rem;
+
+  /* Layered shadows: outer glow + contact shadow + inner highlight */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 10px 25px -8px rgba(0, 0, 0, 0.35),
+    0 4px 10px -4px rgba(0, 0, 0, 0.25),
+    0 20px 45px -20px rgba(120, 90, 200, 0.25);
+
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease;
+  will-change: transform, box-shadow;
+}
+
+/* Specular highlight (top-left shine) */
+.beauty-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      120% 80% at 20% 0%,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0) 55%
+    );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
+}
+
+/* Bottom inner glow for depth */
+.beauty-spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    100% 60% at 50% 110%,
+    rgba(160, 130, 255, 0.25) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Image sits above glass layers */
+.beauty-spotlight-card img {
+  position: relative;
+  z-index: 3;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* ===== Hover — real 3D tilt + lift ===== */
+.group:hover .beauty-spotlight-card {
+  transform:
+    perspective(900px)
+    rotateX(8deg)
+    rotateY(-8deg)
+    translateY(-6px)
+    translateZ(20px);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 25px 50px -12px rgba(0, 0, 0, 0.4),
+    0 10px 20px -8px rgba(0, 0, 0, 0.3),
+    0 30px 60px -25px rgba(140, 100, 255, 0.45);
+}
+
+.group:hover .beauty-spotlight-card::before {
+  opacity: 1;
+}
+
+.group:hover .beauty-spotlight-card img {
+  transform: scale(1.06) translateZ(15px);
+}
+
+/* Subtle press feedback */
+.group:active .beauty-spotlight-card {
+  transform:
+    perspective(900px)
+    rotateX(3deg)
+    rotateY(-3deg)
+    translateY(-2px)
+    translateZ(8px)
+    scale(0.985);
+}
+
+/* Dark mode friendly */
+@media (prefers-color-scheme: dark) {
+  .beauty-spotlight-card {
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.04) 50%,
+        rgba(255, 255, 255, 0.02) 100%
+      ),
+      rgba(20, 20, 30, 0.35);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+/* Accessibility — respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .beauty-spotlight-card,
+  .beauty-spotlight-card img {
+    transition: none;
+  }
+  .group:hover .beauty-spotlight-card {
+    transform: none;
+  }
+}
